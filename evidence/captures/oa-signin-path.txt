@@ -1,0 +1,81 @@
+=== controllers/signin.go — Signin entry, password path ===
+func (c *ApiController) Signin() {
+	code := c.Input().Get("code")
+	state := c.Input().Get("state")
+	if code == "" && state == "" {
+		c.signinWithPassword()
+		return
+	}
+
+	token, err := auth.GetOAuthToken(code, state)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+
+=== controllers/signin.go — signinWithPassword ===
+func (c *ApiController) signinWithPassword() {
+	if !object.IsSigninEnabled() {
+		c.ResponseError(c.T("auth:Sign in is unavailable"))
+		return
+	}
+
+	form := signinForm{}
+	if len(c.Ctx.Input.RequestBody) > 0 {
+		if err := json.Unmarshal(c.Ctx.Input.RequestBody, &form); err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+	}
+	if form.Username == "" {
+		form.Username = c.Input().Get("username")
+	}
+	if form.Password == "" {
+		form.Password = c.Input().Get("password")
+	}
+	if sanitizedBody, err := json.Marshal(signinForm{Username: form.Username, Password: "***"}); err == nil {
+		c.Ctx.Input.RequestBody = sanitizedBody
+	}
+
+	accountUser, ok, err := object.VerifyUser(form.Username, form.Password)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+	if !ok {
+		c.ResponseError(c.T("auth:Invalid username or password"))
+		return
+	}
+
+	user := accountUser.ToCasdoorUser()
+	claims := &auth.Claims{
+		User:         user,
+		SigninMethod: "Sign In",
+	}
+
+	if err = c.addInitialChatAndMessage(&claims.User); err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	if err = c.startUserSession(claims); err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+	userId := util.GetIdFromOwnerAndName(claims.User.Owner, claims.User.Name)
+	c.Ctx.Input.SetParam("recordUserId", userId)
+
+	sessionId := c.Ctx.Input.CruSession.SessionID()
+	if sessionId != "" && userId != "" {
+		session := &object.Session{
+			Owner:     claims.User.Owner,
+			Name:      claims.User.Name,
+			SessionId: []string{sessionId},
+		}
+
+		object.AddSession(session)
+	}
+
+	c.ResponseOk(getSanitizedClaims(claims))
+}

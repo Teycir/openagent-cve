@@ -1,0 +1,24 @@
+=== E2E run 2026-12-22 — openagent @ 4537a5a, fresh SQLite instance, port 14000 ===
+=== binary: go build . ; env driverName=sqlite3 dataSourceName=/tmp/oa-e2e/oa.db dbName=openagent ./openagent ===
+
+### 1) OA-AUTH-01: remote signin with shipped default admin/123
+$ curl -X POST /api/signin {"username":"admin","password":"123"}
+{"status":"ok","msg":"","data":{"owner":"basic","name":"admin","type":"","displayName":"Admin", ...}}  # session cookie issued
+
+### 2) register mock embedding + model providers (required for AddVectorsForFile)
+$ curl -b cookies -X POST /api/add-provider {..."category":"Embedding","type":"Local","providerUrl":"http://127.0.0.1:18099","isDefault":true...}
+{"status":"ok","data":true}
+$ curl -b cookies -X POST /api/add-provider {..."category":"Model","type":"Local","isDefault":true...}
+{"status":"ok","data":true}
+
+### 3) OA-RAG-01 local file read: url = bare filesystem path
+$ curl -b cookies -X POST /api/refresh-file-vectors {"owner":"admin","store":"store-built-in","name":"e2e-probe.md","url":"/tmp/oa-e2e/secret.txt"}
+{"status":"ok","msg":"","data":true,"data2":null}
+$ curl -b cookies /api/get-global-vectors
+file=e2e-probe.md store=store-built-in text='root\n\nroot:x:0:0\nOA_E2E_SECRET_MARKER_9f3e7c'
+
+### 4) OA-RAG-01 SSRF: url = internal http endpoint (mock on 127.0.0.1:18099)
+$ curl -b cookies -X POST /api/refresh-file-vectors {..."name":"ssrf-probe.md","url":"http://127.0.0.1:18099/internal-secret"}
+{"status":"ok","msg":"","data":true,"data2":null}
+$ curl -b cookies /api/get-global-vectors
+file=ssrf-probe.md store=store-built-in text='root\n\n{"internal":"ssrf-marker-SSRF_OK_123","note":"loopback-only service"}'

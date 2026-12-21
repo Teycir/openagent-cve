@@ -1,0 +1,15 @@
+=== go test -vet=off -overlay=oa-overlay.json ./object -run TestRefreshFileVectorsLocalFileRead -v ===
+# commit 4537a5a791fb25cb33197786bb0ab71d8dda275d, unmodified object package
+# overlay excludes stale upstream tests: org_test.go, name_test.go, video_import_test.go
+
+warning: both GOPATH and GOROOT are the same directory (/home/teycir/go); see https://go.dev/wiki/InstallTroubleshooting
+=== RUN   TestRefreshFileVectorsLocalFileRead
+OpenAgent: connecting to database [driver=sqlite3, dsn=/tmp/TestRefreshFileVectorsLocalFileRead1173105820/001/poc.db, db=openagent]
+2026/12/22 00:41:56.489 [1;34m[I][0m  [1/1] Generating embedding for store: [store-built-in], file: [probe.md], index: [0]: root
+
+root
+LOCAL_FILE_SECRET_12345
+    refresh_file_vectors_poc_test.go:125: vector store=store-built-in file=probe.md text="root\n\nroot\nLOCAL_FILE_SECRET_12345"
+--- PASS: TestRefreshFileVectorsLocalFileRead (0.82s)
+PASS
+ok  	github.com/the-open-agent/openagent/object	(cached)

@@ -1,0 +1,83 @@
+=== controllers/file.go:228-244 — RefreshFileVectors: request body -> object.RefreshFileVectors, no ownership check ===
+func (c *ApiController) RefreshFileVectors() {
+	var file object.File
+	err := json.Unmarshal(c.Ctx.Input.RequestBody, &file)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	ok, err := object.RefreshFileVectors(&file, c.GetAcceptLanguage())
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	c.ResponseOk(ok)
+}
+
+
+=== object/store.go:637-672 — RefreshFileVectors: file.Url flows to AddVectorsForFile, existing vectors deleted first ===
+func RefreshFileVectors(file *File, lang string) (bool, error) {
+	store, err := getStore(file.Owner, file.Store)
+	if err != nil {
+		return false, err
+	}
+	if store == nil {
+		return false, fmt.Errorf(i18n.Translate(lang, "account:The store: %s is not found"), file.Store)
+	}
+
+	var objectKey string
+	prefix := fmt.Sprintf("%s_", file.Store)
+	if strings.HasPrefix(file.Name, prefix) {
+		objectKey = strings.TrimPrefix(file.Name, prefix)
+	} else {
+		objectKey = file.Name
+	}
+	if objectKey == "" {
+		return false, fmt.Errorf(i18n.Translate(lang, "object:The file: %s is not found"), file.Name)
+	}
+
+	if file.Url == "" {
+		return false, fmt.Errorf(i18n.Translate(lang, "object:The file URL for: %s is empty"), file.Name)
+	}
+
+	_, err = DeleteVectorsByFile(store.Name, objectKey)
+	if err != nil {
+		return false, err
+	}
+
+	return AddVectorsForFile(store, objectKey, file.Url, lang)
+}
+
+func refreshVector(vector *Vector, lang string) (bool, error) {
+	_, embeddingProviderObj, err := getEmbeddingProviderFromName("admin", vector.Provider, lang)
+	if err != nil {
+		return false, err
+
+=== object/vector_embedding.go:111-135 — addVectorsForFile: txt.GetParsedTextFromUrl(fileUrl,...) ===
+func addVectorsForFile(embeddingProviderObj embedding.EmbeddingProvider, modelProviderObj model.ModelProvider, storeName string, fileKey string, fileUrl string, splitProviderName string, embeddingProviderName string, modelSubType string, lang string) (bool, int, error) {
+	fileExt := filepath.Ext(fileKey)
+
+	if isImageExtension(fileExt) {
+		return addVectorForImageFile(embeddingProviderObj, modelProviderObj, storeName, fileKey, fileUrl, fileExt, embeddingProviderName, modelSubType, lang)
+	}
+
+	var (
+		affected        bool
+		totalTokenCount int
+	)
+
+	text, err := txt.GetParsedTextFromUrl(fileUrl, fileExt, lang)
+	if err != nil {
+		return false, 0, err
+	}
+
+	splitProviderType := splitProviderName
+	if splitProviderType == "" {
+		splitProviderType = "Default"
+	}
+
+	if strings.HasPrefix(fileKey, "QA") && fileExt == ".docx" {
+		splitProviderType = "QA"
+	}

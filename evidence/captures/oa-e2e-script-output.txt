@@ -1,0 +1,17 @@
+=== ./pocs/e2e_reproduce.sh — role-verified run 2026-12-22 (15 assertions) ===
+# fresh SQLite instance; mock embeddings auto-port; backend :14000
+# store-admin session forged via pocs/forge_storeadmin_session.go (simulates Casdoor chat-admin)
+
+[1/8] OA-AUTH-01: remote signin admin/123 -> PASS (session issued)
+[2/8] unauthenticated refresh-file-vectors -> PASS (denied)
+[3/8] add-provider x2 -> PASS
+[4/8] local file read -> PASS (OA_E2E_SECRET_MARKER_9f3e7c exfiltrated)
+[5/8] SSRF -> PASS (ssrf-marker-SSRF_OK_123 exfiltrated)
+[6/8] vector delete+insert integrity -> PASS
+[7/8] store-admin (chat-admin, IsAdmin=false):
+  - DENIED on /api/get-global-sites (proves role=store-admin, not admin) -> PASS
+  - refresh-file-vectors accepted -> PASS
+  - get-global-vectors exfiltrated secret -> PASS
+[8/8] regular user (normal-user): refresh-file-vectors DENIED -> PASS
+
+[+] ALL 15 CHECKS PASSED

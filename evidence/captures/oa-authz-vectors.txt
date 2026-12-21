@@ -1,0 +1,100 @@
+=== routers/router.go:191,194 — routes ===
+	beego.Router("/api/refresh-file-vectors", &controllers.ApiController{}, "POST:RefreshFileVectors")
+	beego.Router("/api/upload-file", &controllers.ApiController{}, "POST:UploadFile")
+
+	beego.Router("/api/get-global-vectors", &controllers.ApiController{}, "GET:GetGlobalVectors")
+	beego.Router("/api/get-vectors", &controllers.ApiController{}, "GET:GetVectors")
+
+=== routers/authz_filter.go — permissionFilter role resolution + IsAllowed ===
+	urlPath := ctx.Request.URL.Path
+	method := ctx.Request.Method
+
+	if !strings.HasPrefix(urlPath, "/api/") {
+		return
+	}
+
+	controllerName := strings.TrimPrefix(urlPath, "/api/")
+
+	// OpenAI-compatible endpoint uses Bearer token auth
+	if controllerName == "chat/completions" || controllerName == "v1/chat/completions" {
+		return
+	}
+
+	user := GetSessionUser(ctx)
+
+	var role string
+	switch {
+	case util.IsGlobalAdmin(user):
+		role = "admin"
+	case util.IsStoreAdmin(user):
+		role = "store-admin"
+	case user != nil:
+		role = "user"
+	default:
+		role = "anonymous"
+	}
+
+	if !authz.IsAllowed(role, method, urlPath) {
+		responseError(ctx, "auth:this operation requires admin privilege")
+	}
+}
+
+=== authz/authz.go policy — store-admin wildcard allow; deny list excerpt ===
+// Roles: admin, store-admin > user > anonymous. store-admin is denied the global-only endpoints.
+const policyText = `
+p, admin, *, *, allow
+
+p, store-admin, *, *, allow
+p, store-admin, *, /api/get-global-sites, deny
+p, store-admin, *, /api/get-sites, deny
+p, store-admin, *, /api/get-site, deny
+(none of the three endpoints appear in the store-admin deny list)
+
+=== controllers/vector.go:31-37 — GetGlobalVectors returns all vectors, no owner filter ===
+func (c *ApiController) GetGlobalVectors() {
+	vectors, err := object.GetGlobalVectors()
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+
+=== object/vector.go — Vector.Text is mediumtext; GetGlobalVectors has no WHERE ===
+	Store       string  `xorm:"varchar(100)" json:"store"`
+	Provider    string  `xorm:"varchar(100) index" json:"provider"`
+	File        string  `xorm:"varchar(500)" json:"file"`
+	Index       int     `json:"index"`
+	Text        string  `xorm:"mediumtext" json:"text"`
+	ImageUrl    string  `xorm:"varchar(1000)" json:"imageUrl"`
+	TokenCount  int     `json:"tokenCount"`
+	Price       float64 `json:"price"`
+	Currency    string  `xorm:"varchar(100)" json:"currency"`
+	Score       float32 `json:"score"`
+
+	Data      []float32 `xorm:"mediumtext" json:"data"`
+	Dimension int       `json:"dimension"`
+}
+
+func GetGlobalVectors() ([]*Vector, error) {
+	vectors := []*Vector{}
+	err := adapter.engine.Asc("owner").Desc("created_time").Find(&vectors)
+	if err != nil {
+		return vectors, err
+	}
+
+	return vectors, nil
+}
+
+func GetVectors(owner string) ([]*Vector, error) {
+
+=== main.go:73-82 — filters incl. AuthzFilter ===
+	beego.InsertFilter("*", beego.BeforeStatic, routers.BodyLimitFilter)
+	beego.InsertFilter("*", beego.BeforeRouter, routers.CorsFilter)
+	beego.InsertFilter("*", beego.BeforeRouter, routers.EndpointFilter)
+	beego.InsertFilter("*", beego.BeforeRouter, routers.HstsFilter)
+	beego.InsertFilter("*", beego.BeforeRouter, routers.NoIndexFilter)
+	beego.InsertFilter("*", beego.BeforeRouter, routers.CacheControlFilter)
+	beego.InsertFilter("*", beego.BeforeRouter, routers.AutoSigninFilter)
+	beego.InsertFilter("*", beego.BeforeRouter, routers.StaticFilter)
+	beego.InsertFilter("*", beego.BeforeRouter, routers.AuthzFilter)
+	beego.InsertFilter("*", beego.BeforeRouter, routers.UploadRateLimitFilter)

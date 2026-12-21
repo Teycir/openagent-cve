@@ -1,0 +1,5 @@
+/home/teycir/Repos/openagent/controllers/openai_writer.go:84:		// If we can't parse, just store the raw bytes and attempt to clean
+/home/teycir/Repos/openagent/object/bounty_radar.go:436:		if strings.HasPrefix(strings.TrimSpace(comment.Body), "/attempt") {
+/home/teycir/Repos/openagent/object/bounty.go:61:	Attempts       int     `json:"attempts"`
+/home/teycir/Repos/openagent/object/bounty.go:255:	Attempted int `json:"attempted"`
+/home/teycir/Repos/openagent/object/bounty_work.go:479:		if err = addGithubIssueComment(setting.GithubToken, bounty.Repo, bounty.IssueNumber, fmt.Sprintf("/attempt #%d", bounty.IssueNumber)); err != nil {

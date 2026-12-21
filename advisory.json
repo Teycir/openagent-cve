@@ -1,0 +1,124 @@
+{
+  "id": "OA-RAG-2026-01",
+  "title": "openagent: store-admin arbitrary local file read / SSRF / knowledge-base poisoning via /api/refresh-file-vectors",
+  "vendor": "the-open-agent",
+  "product": "openagent",
+  "repository": "https://github.com/the-open-agent/openagent",
+  "website": "https://openagentai.org/",
+  "security_contact": "admin@openagentai.org (per SECURITY.md)",
+  "audited_commit": "4537a5a791fb25cb33197786bb0ab71d8dda275d",
+  "audited_date": "2026-12-20",
+  "severity": "high",
+  "cvss": {
+    "version": "3.1",
+    "score": 8.5,
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N",
+    "cwe": [
+      "CWE-22",
+      "CWE-73",
+      "CWE-918",
+      "CWE-862"
+    ],
+    "note": "Researcher-assigned estimate; S:C reflects reading files outside the caller's authorization scope. Alternative S:U vector AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N scores 7.1. CNA may rescore."
+  },
+  "findings": [
+    {
+      "id": "OA-RAG-01",
+      "title": "Store-admin arbitrary local file read, SSRF with response exfiltration, and store knowledge-base poisoning via POST /api/refresh-file-vectors",
+      "severity": "high",
+      "cvss_score": 8.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N",
+      "cwe": [
+        "CWE-22",
+        "CWE-73",
+        "CWE-918",
+        "CWE-862"
+      ],
+      "status": "verified end-to-end over HTTP 2026-12-22 with role-accurate sessions: admin (default creds), forged store-admin (chat-admin, IsAdmin=false — denied on global endpoints, allowed here, exfiltrated file + SSRF response), and regular user (denied). See pocs/e2e_reproduce.sh + forge_storeadmin_session.go",
+      "summary": "POST /api/refresh-file-vectors accepts an attacker-controlled File record (owner, store, name, url) with no ownership check. object.RefreshFileVectors loads the store from the supplied owner/store, deletes existing vectors for the file, and calls AddVectorsForFile -> txt.GetParsedTextFromUrl(file.Url). A non-http url is treated as a local filesystem path (os.ReadFile via getTextFromPlain), and an http(s) url is fetched with util.DownloadFile via proxy.GetHttpClient — the trusted client without the public-IP checks applied by GetParsedTextFromUntrustedUrl/DownloadUntrustedFile. The parsed text is embedded and stored as a Vector row whose text field is returned unfiltered by GET /api/get-global-vectors (also not in the store-admin deny list).",
+      "attacker": "Any signed-in store-admin: Casdoor user type 'chat-admin' or user tag '教师'/'家长' (util.IsStoreAdmin). Not a global admin. authz grants store-admin '*' allow minus an explicit deny list that omits /api/refresh-file-vectors, /api/get-global-vectors, and /api/get-vectors.",
+      "impact": [
+        "Arbitrary local file read on the server (e.g. conf/app.conf with DB credentials, /etc/passwd, /proc/self/environ) — contents exfiltrated through the vector text field",
+        "SSRF to internal network addresses with full response-body exfiltration via the same vector channel",
+        "Deletion of existing vectors for any file in any store (integrity loss)",
+        "Insertion of attacker-chosen text as embeddings into a store knowledge base (RAG poisoning)"
+      ],
+      "prerequisite": "Target store must have a working embedding provider and model provider configured; AddVectorsForFile returns early otherwise. Most RAG-enabled deployments qualify.",
+      "evidence": [
+        "evidence/captures/oa-refresh-file-vectors.txt",
+        "evidence/captures/oa-lfr-ssrf-path.txt",
+        "evidence/captures/oa-authz-vectors.txt",
+        "evidence/captures/oa-poc-test-output.txt",
+        "evidence/captures/oa-e2e-http.txt",
+        "evidence/captures/oa-e2e-script-output.txt"
+      ],
+      "locations": [
+        "controllers/file.go:228-244 RefreshFileVectors — no RequireAdmin/ownership check",
+        "object/store.go:637-672 RefreshFileVectors — trusts file.Owner/file.Store/file.Url; deletes vectors then AddVectorsForFile",
+        "object/vector_embedding.go:123 addVectorsForFile — txt.GetParsedTextFromUrl(fileUrl, ...)",
+        "txt/txt.go:35-49 GetParsedTextFromUrl — non-http URL treated as local path",
+        "txt/util.go:25-27 getTempFilePathFromUrl — uses util.DownloadFile (trusted client)",
+        "util/file.go:138-158 DownloadFile — proxy.GetHttpClient, no SSRF guard",
+        "routers/router.go:191 POST /api/refresh-file-vectors; :194 GET /api/get-global-vectors",
+        "routers/authz_filter.go permissionFilter + authz/authz.go store-admin '*' allow; endpoints absent from deny list",
+        "controllers/vector.go:31-37 GetGlobalVectors — no owner filter; object/vector.go Vector.Text mediumtext"
+      ],
+      "intended_use_note": "file.Url legitimately holds storage-provider URLs only: local paths confined to the storage root ($CWD/files) for Local File System provider, or https CDN URLs for cloud providers. The endpoint accepts arbitrary absolute paths outside the root and arbitrary http(s) URLs with no validation. No user-facing feature supplies such URLs legitimately. See cve-submission/triager-objections.md"
+    },
+    {
+      "id": "OA-AUTH-01",
+      "title": "Shipped default admin credentials (admin/123) usable via remote /api/signin",
+      "severity": "critical",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cwe": [
+        "CWE-798",
+        "CWE-1392"
+      ],
+      "status": "verified end-to-end 2026-12-22: POST /api/signin {\"username\":\"admin\",\"password\":\"123\"} returned status:ok with session on a fresh instance (see evidence/captures/oa-e2e-script-output.txt)",
+      "summary": "object.InitUsers() (called from object/init.go:42 at startup) creates user 'admin' with password '123' whenever IsSigninEnabled() is true — i.e. whenever no Casdoor issuer is configured, which is the default local-signin deployment. POST /api/signin routes to signinWithPassword (controllers/signin.go:151) which calls object.VerifyUser with no additional checks, so the shipped credentials work remotely, not only via the loopback-gated auto-login convenience path.",
+      "evidence": [
+        "evidence/captures/oa-default-credentials.txt",
+        "evidence/captures/oa-signin-path.txt",
+        "evidence/captures/oa-e2e-script-output.txt"
+      ],
+      "locations": [
+        "object/user.go:235-256 InitUsers — AddUser(admin, \"123\")",
+        "object/user.go:50-53 IsSigninEnabled — true when Casdoor issuer unset",
+        "controllers/account.go:97-107 Signin — password path when code/state empty",
+        "controllers/signin.go:151-215 signinWithPassword — VerifyUser, startUserSession",
+        "object/init.go:42 — InitUsers() at startup"
+      ]
+    },
+    {
+      "id": "OA-AUTH-02",
+      "title": "No rate limiting, lockout, or login auditing on /api/signin password path",
+      "severity": "medium",
+      "cvss_score": 5.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "cwe": [
+        "CWE-307"
+      ],
+      "status": "source-verified; grep for attempt/lockout/captcha/throttle/login-log across controllers/ and object/ returns no auth-path matches",
+      "evidence": [
+        "evidence/captures/oa-no-ratelimit-grep.txt"
+      ],
+      "locations": [
+        "controllers/signin.go:151 signinWithPassword — no throttling before VerifyUser",
+        "controllers/account.go:97 Signin — no attempt counting",
+        "routers/router.go — /api/signin has no rate-limit filter (UploadRateLimitFilter covers uploads only)"
+      ]
+    }
+  ],
+  "areas_checked_no_finding": [
+    "util/network.go IsLoopbackRequest — correctly rejects X-Forwarded-For/X-Real-Ip/Forwarded headers and non-loopback Host before auto-login",
+    "util/ssrf.go — IsPublicIp/publicOnlyDialControl/NewUntrustedHttpClient cover CGNAT 100.64.0.0/10 and NAT64 64:ff9b::/96; GetParsedTextFromUntrustedUrl uses it (the vulnerable path bypasses it)",
+    "Admin-only endpoints (providers, sites, sessions) — RequireGlobalAdmin gating verified in controllers/provider.go and controllers/site.go",
+    "object/file.go UploadFile — RequireSignedIn + requireStoreNameOwnership + extension validation"
+  ],
+  "disclosure": {
+    "vendor_contact": "admin@openagentai.org (per SECURITY.md)",
+    "status": "not yet reported",
+    "cve": null
+  }
+}
