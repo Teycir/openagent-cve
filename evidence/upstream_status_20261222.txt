@@ -1,0 +1,22 @@
+Upstream re-check — the-open-agent/openagent (OA-RAG-01, OA-AUTH-01, OA-AUTH-02)
+Checked (UTC): 2026-12-22T17:03:19Z
+Method: GitHub REST API and raw file reads at master HEAD. Static check only.
+
+main/master HEAD: 4537a5a791fb (2026-12-19T18:03:12Z) — identical to audited commit.
+Latest release: v2.89.2 (2026-09-01T14:04:35Z).
+
+Checks at master:
+  controllers/file.go: RefreshFileVectors still unmarshals a full object.File
+    from the request body and calls object.RefreshFileVectors(&file, ...)
+    with no RequireAdmin/ownership check.
+  object/user.go L228-241: default-admin path checks password "123"; InitUsers
+    hardcodes password := "123",
+    username := "admin".
+  Path history: controllers/file.go last touched 4ec61926a1 (2026-06-18);
+    object/user.go last touched 374fa00a7d (2026-09-27). No commits after
+    the audit change either path.
+Files read (sha256 at 4537a5a791fb):
+  e5c6ee70b196408f4268c417ac4c7c895d854891a144d20f58c2505ad7529cd3  controllers/file.go
+  a6223b28e93189b5f3f513575d303cfb920a7715a9a921ce7338c77abf363f0c  object/user.go
+
+Result: UNFIXED. No patch; master unchanged since audit.

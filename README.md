@@ -4,84 +4,95 @@ Security research against **[the-open-agent/openagent](https://github.com/the-op
 
 Audited source: commit `4537a5a791fb25cb33197786bb0ab71d8dda275d` (2026-12-20).
 
+Upstream re-check (2026-12-22): `master` is still `4537a5a791fb`; `RefreshFileVectors` and default `admin`/`123` paths unchanged. Unfixed — see [`evidence/upstream_status_20261222.txt`](evidence/upstream_status_20261222.txt).
+
 > **Disclosure status: NOT SENT.** No vendor contact, CNA submission, or CVE request has been made yet. See `disclosure/contact-log.md`.
 
 ## Findings
 
+**Two claimed CVE candidates: OA-RAG-01 and OA-AUTH-01.**
+
 | ID | Finding | Severity | CVSS 3.1 | Status |
 |---|---|---|---|---|
-| OA-RAG-01 | Store-admin arbitrary local file read / SSRF / KB poisoning via `/api/refresh-file-vectors` | High | 8.5 `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N` | Verified E2E over HTTP 2026-12-22 |
-| OA-AUTH-01 | Shipped default admin credentials `admin`/`123` accepted by remote `/api/signin` | Critical | 9.8 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | Verified E2E 2026-12-22 |
-| OA-AUTH-02 | No rate limiting / lockout / login audit on `/api/signin` | Medium | 5.3 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N` | Source-verified |
+| OA-RAG-01 | Store-admin arbitrary local file read / SSRF / KB poisoning via `/api/refresh-file-vectors` | High | 8.5 `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N` | Verified with real Casdoor; release binaries v2.94.3, v2.94.4, v2.95.1 + master |
+| OA-AUTH-01 | Shipped default admin credentials `admin`/`123` accepted by remote `/api/signin` | Critical | 9.8 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | Verified on release binaries v2.94.3, v2.94.4, v2.95.1 (fresh, restart, upgrade) + master |
+| OA-AUTH-02 | No rate limiting / lockout on `/api/signin` | — | — | **Not claimed as a separate CVE**; supporting hardening note only |
 
 ## OA-RAG-01 — the primary finding
 
 `POST /api/refresh-file-vectors` takes a full `File` record from the request body and passes it to `object.RefreshFileVectors`, which:
 
 1. Loads a store using the **attacker-supplied** `owner`/`store` — no check that the caller owns or admins that store.
-2. **Deletes** all existing vectors for the named file in that store.
+2. Deletes vectors for the named file (owner scope differs by version; see below).
 3. Calls `AddVectorsForFile` → `txt.GetParsedTextFromUrl(file.Url, ...)`.
 
-`GetParsedTextFromUrl` treats any non-`http` URL as a **local filesystem path** (`os.ReadFile` via `getTextFromPlain`), and fetches `http(s)` URLs with `util.DownloadFile` → `proxy.GetHttpClient` — the *trusted* HTTP client that lacks the `IsPublicIp`/`publicOnlyDialControl` SSRF checks used by `GetParsedTextFromUntrustedUrl`. (The codebase clearly knows the untrusted path exists — this endpoint just doesn't use it.)
+`GetParsedTextFromUrl` treats any non-`http` URL as a **local filesystem path** (`os.ReadFile` via `getTextFromPlain`), and fetches `http(s)` URLs with `util.DownloadFile` → `proxy.GetHttpClient` — the *trusted* HTTP client that lacks the `IsPublicIp`/`publicOnlyDialControl` SSRF checks used by `GetParsedTextFromUntrustedUrl`. The codebase ships the hardened path; this endpoint does not use it.
 
 The parsed text is embedded and stored in a `Vector` row (`Text mediumtext`), then returned unfiltered by `GET /api/get-global-vectors` — which, like the refresh endpoint, is **not** in the store-admin Casbin deny list (`authz/authz.go` grants store-admin `*` allow minus an explicit deny list).
 
-**Caller requirement:** any signed-in **store-admin** — Casdoor user type `chat-admin`, or user tag `教师`/`家长` (`util.IsStoreAdmin`, `util/permission.go:47`). Not a global admin.
+**Caller requirement:** any signed-in **store-admin** — Casdoor user type `chat-admin`, or user tag `教师`/`家长` (`util.IsStoreAdmin`, `util/permission.go`). Not a global admin.
+
+**Affected versions:** v1.742.0 through v2.95.1 and master (`4537a5a`). The endpoint first appears in v1.742.0; `chat-admin` was already treated as admin from v1.732.3, so store-admins could reach the endpoint from v1.742.0. v1.741.0 has no such route. From v2.94.4, a separate store-admin Casbin role was added, but the vector endpoints were left out of its deny list. Release binaries v2.94.3, v2.94.4 and v2.95.1 were all verified vulnerable; older v1.x lines have no official binaries and were checked from source tags.
 
 **Impact:**
-- Arbitrary local file read on the server — `conf/app.conf` ships `root:123456` MySQL DSN credentials; `/etc/passwd`, `/proc/self/environ`, SSH keys, etc. Contents exfiltrate through the vector `text` field.
-- SSRF to internal addresses **with response-body exfiltration** (parsed document text lands in the vector).
-- Integrity: deletes existing vectors for any file in any store; inserts attacker-chosen text → RAG knowledge-base poisoning.
+- **Local file disclosure:** arbitrary local file read as the server process user. Demonstrated against a pre-existing controlled-deployment `app.conf` marker outside the storage root. In default deployments `conf/app.conf` also carries MySQL DSN credentials.
+- **SSRF with response-body exfiltration:** requests to internal network addresses, with the parsed response stored in the vector text. Demonstrated against a separate Docker container on an isolated bridge IP (`172.30.0.10:19002`), not just loopback.
+- **Cross-tenant knowledge-base poisoning:** attacker `built-in/teacher1` refreshed a file in `built-in/victim1`'s own store (`victim1/tenant-victim-store`) and the victim then retrieved attacker text (`POISONED_BY_TEACHER_7c3a91`).
+- **Vector deletion:** on audited master `4537a5a`, the same call deleted the victim's original vector and replaced it (HTTP-proven). On release tags v2.94.3, v2.94.4 and v2.95.1, `DeleteVectorsByFile` filters by `store.Owner`, while vectors are stored with `owner=admin`; the original vector therefore remains, but poisoning insertion still succeeds. This nuance is reported per version.
+- **Prerequisite:** the target store needs a working embedding + model provider; `AddVectorsForFile` returns early otherwise. Most RAG-enabled deployments qualify.
 
-**Prerequisite:** the target store needs a working embedding + model provider, otherwise `AddVectorsForFile` returns early.
+**CVSS:** researcher-assigned estimate 8.5 (`S:C`, `I:L`). An alternative unchanged-scope vector scores 7.1. After the cross-tenant poisoning proof, `I:H` (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N`, 9.6) is arguable; `I:L` is kept conservatively because the modified rows are derived embeddings, the source file remains, and release tags do not delete the original vector. CNA may rescore; rationale is in `advisory.json` and `cve-submission/triager-objections.md`.
 
-## OA-AUTH-01 / OA-AUTH-02 — auth findings
+## OA-AUTH-01 — default administrator credentials
 
-- `object.InitUsers()` (`object/user.go:235`) creates `admin` / `123` at startup whenever local password sign-in is enabled — the default when no Casdoor issuer is configured. `POST /api/signin` → `signinWithPassword` accepts it **remotely**; the loopback restriction only gates the auto-login convenience path, not credential sign-in.
-- `signinWithPassword` has no rate limiting, lockout, or login auditing — online brute force is unrestricted.
+`object.InitUsers()` (`object/user.go`) creates `admin` / `123` at startup whenever local password sign-in is enabled — the default when no Casdoor issuer is configured. The shipped `conf/app.conf` has `issuer =` empty and `runmode = dev`; if a Casdoor `issuer` is set, `InitUsers()` returns early. `POST /api/signin` → `signinWithPassword` accepts the credentials **remotely**; the loopback restriction only gates the auto-login convenience path, not credential sign-in. Assumptions: fresh instance, default password not replaced, backend port reachable. Capture: `evidence/captures/oa-default-signin-config.txt`.
 
-## Not a duplicate — what we verified
+**Affected versions:** v1.778.0 through v2.95.1 and master. `InitUsers` creating `admin`/`123` first appears in v1.778.0 (2026-04-29); v1.777.3 has no such function. Official release binaries v2.94.3, v2.94.4 and v2.95.1 were tested: fresh install accepted `admin`/`123`, the bcrypt hash was unchanged after restart, and a v2.94.4 → v2.95.1 upgrade on the same SQLite DB kept the same hash and credentials working. The password is therefore **preserved** (not regenerated) across restarts and upgrades.
 
-Before packaging, the finding was checked against prior art and the codebase's own security controls:
+## Not a duplicate — what was verified
 
 **Prior-art search (2026-12-21/22)**
 
-- GitHub issues and pull requests searched for `refresh-file-vectors`, store-admin/file/vector terms — **no existing report** for this endpoint or the missing ownership check.
-- **CVE-2026-145833** is the only related published CVE found; it covers a *separate* SQLite fallback issue fixed by `362e20d` — different root cause, different code path.
-- This is **not** the SSRF class already mitigated in the codebase: `util/ssrf.go` ships `IsPublicIp`/`publicOnlyDialControl`/`NewUntrustedHttpClient` and `txt.GetParsedTextFromUntrustedUrl`/`util.DownloadUntrustedFile` use them — the vulnerable path simply calls the *trusted* `GetParsedTextFromUrl`/`DownloadFile` instead. The fix exists upstream; this endpoint bypasses it.
+- GitHub issues and pull requests searched for `refresh-file-vectors`, store-admin/file/vector terms — no existing report found for this endpoint or the missing ownership check.
+- **CVE-2026-145833** is the only related published CVE found; it covers a separate SQLite fallback issue fixed by `362e20d` — different root cause, different code path.
+- This is **not** the SSRF class already mitigated in the codebase: `util/ssrf.go` ships `IsPublicIp`/`publicOnlyDialControl`/`NewUntrustedHttpClient` and `txt.GetParsedTextFromUntrustedUrl`/`util.DownloadUntrustedFile` use them — the vulnerable path calls the trusted `GetParsedTextFromUrl`/`DownloadFile`.
 
-**What was executed to prove it (2026-12-22, commit `4537a5a`)**
+## Verification summary (2026-12-22)
 
 | Check | Result |
 |---|---|
-| Full HTTP E2E on a fresh instance (`pocs/e2e_reproduce.sh`, 15 assertions) | ALL PASS |
-| `admin`/`123` remote signin (OA-AUTH-01) | session issued |
-| Unauthenticated `refresh-file-vectors` | denied (`requires admin privilege`) |
-| Store-admin session (`chat-admin`, `IsAdmin=false`, forged via `pocs/forge_storeadmin_session.go`) | denied on global-only `/api/get-global-sites` (role proven), **allowed** on the vulnerable endpoints, secret file + SSRF response exfiltrated |
-| Regular-user session (`normal-user`) | denied |
-| Local file read (`file.url` = filesystem path) | `OA_E2E_SECRET_MARKER_9f3e7c` returned in `Vector.Text` via `/api/get-global-vectors` |
-| SSRF (`file.url` = `http://127.0.0.1:<mock>/...`) | mock response body returned in `Vector.Text` |
-| Integrity | re-refresh deletes + re-inserts vectors (no duplication) |
-| Object-layer Go test (`pocs/refresh_file_vectors_test.go`) | PASS — `LOCAL_FILE_SECRET_12345` read into stored vector |
+| Real Casdoor OAuth reproduction (`pocs/casdoor_reproduce.sh`) on audited master | ALL PASS |
+| Real Casdoor OAuth reproduction on official release binaries v2.94.3, v2.94.4, v2.95.1 | ALL PASS (release binaries: poisoning verified; cross-tenant deletion does not occur, see nuance) |
+| `teacher1` (`chat-admin`, `isAdmin=false`) denied on global-only `/api/get-global-sites` | PASS |
+| Local file read: controlled-deployment `app.conf` marker exfiltrated | PASS |
+| SSRF: separate isolated internal container at `172.30.0.10:19002` exfiltrated | PASS |
+| Cross-tenant poisoning: `teacher1` modifies `victim1/tenant-victim-store`; victim retrieves poison | PASS |
+| Cross-tenant deletion on master `4537a5a`: victim's original marker removed | PASS |
+| Custom ports (`MOCK_PORT=19011`, `SSRF_PORT=19012`) | PASS |
+| Local-signin harness (`pocs/e2e_reproduce.sh`, 15 assertions) | ALL PASS |
+| Object-layer Go test (`pocs/refresh_file_vectors_test.go`) | PASS |
+| OA-AUTH-01 on release binaries v2.94.3, v2.94.4, v2.95.1: fresh, restart, upgrade | PASS; hash unchanged |
+| Evidence checksums (`evidence/SHA256SUMS.txt`) | PASS |
 
-**Why the trust boundary is real:** store-admin is a *delegated* role — teachers/parents (`教师`/`家长` tags) or `chat-admin` users who administer their own stores, explicitly denied global endpoints in `authz/authz.go`. The bug lets that role read arbitrary server files and reach internal network services — far outside its intended scope.
+Captures: `evidence/captures/casdoor-real/` and `evidence/captures/release/`.
 
 ## Reproduce
 
 See `REPRODUCE.md`. Quick version:
 
 ```bash
-# 1. Sign in as a store-admin (chat-admin type or 教师/家长 tag), keep the session cookie.
-# 2. Trigger the file read:
-curl -b cookies.txt -X POST http://TARGET:14000/api/refresh-file-vectors \
-  -H 'Content-Type: application/json' \
-  -d '{"owner":"admin","store":"store-built-in","name":"probe.md","url":"conf/app.conf"}'
-# 3. Exfiltrate the parsed text:
-curl -b cookies.txt http://TARGET:14000/api/get-global-vectors
-# SSRF variant: "url":"http://169.254.169.254/latest/meta-data/" (or any internal host)
+./pocs/casdoor_reproduce.sh          # real Casdoor, audited checkout (docker, Go, python3, curl, jq)
+./pocs/e2e_reproduce.sh              # local-signin harness, 15 assertions
+./pocs/signin_default_admin.sh http://TARGET:14000   # OA-AUTH-01 against a running fresh instance
 ```
 
-**Verified end-to-end over real HTTP on 2026-12-22** (`pocs/e2e_reproduce.sh`, one command, 15 assertions): fresh SQLite instance → `admin`/`123` signin → mock providers → local-file read (`OA_E2E_SECRET_MARKER_9f3e7c`) and SSRF (`ssrf-marker-SSRF_OK_123`) both exfiltrated via `/api/get-global-vectors`. **Role boundary verified**: a forged store-admin session (`chat-admin`, `IsAdmin=false` — confirmed denied on global-only endpoints) successfully exploits the bug, while a regular `normal-user` session is denied. The forger (`pocs/forge_storeadmin_session.go`) writes a Beego file-provider session simulating what Casdoor SSO issues — it requires local session-dir write access and is a test harness, not a vuln. Captures: `evidence/captures/oa-e2e-http.txt`, `oa-e2e-script-output.txt`. Object-layer Go test also passes.
+Release checks:
+
+```bash
+./pocs/verify_release_binaries.sh /tmp/oa-release-bin   # download + check publisher checksums
+OA_BIN=/tmp/oa-release-bin/openagent_2.95.1 WORK=/tmp/oa-rel EXPECT_DELETE=0 ./pocs/casdoor_reproduce.sh
+./pocs/release_auth_verify.sh /tmp/oa-release-bin/openagent_2.94.4 /tmp/oa-auth
+```
 
 ## Layout
 
@@ -91,9 +102,9 @@ curl -b cookies.txt http://TARGET:14000/api/get-global-vectors
 | `AGENTS.md` | Agent entry point |
 | `PRIORITY.md` | Authorship / first-disclosure record |
 | `REPRODUCE.md` | Step-by-step reproduction |
-| `cve-submission/` | Vendor/CNA report, advisory draft, `triager-objections.md` (self-review) |
+| `cve-submission/` | Two submission packages (`OA-RAG-01/`, `OA-AUTH-01/`), advisory draft, self-review |
 | `pocs/` | Proof-of-concept scripts (authorised use only) |
-| `evidence/` | Source excerpts and captured proof (`SHA256SUMS.txt`) |
+| `evidence/` | Source excerpts and captured proof (`SHA256SUMS.txt`); release provenance in `evidence/captures/release/` |
 | `disclosure/` | Vendor contact log |
 
 ## Rules

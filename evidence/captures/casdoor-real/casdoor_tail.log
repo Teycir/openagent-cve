@@ -1,0 +1,150 @@
+2026/12/22 18:15:03.947 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:03.947 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    784.968µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:13.995 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:13.995 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    732.262µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:24.041 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:24.041 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    701.255µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:34.101 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:34.101 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    771.376µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:44.161 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:44.162 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    775.961µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:54.236 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:15:54.236 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    883.723µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:04.304 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:04.305 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|   1.188215ms|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:14.348 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:14.348 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    875.648µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:24.413 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:24.413 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    826.717µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:34.463 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:34.463 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    746.827µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:44.515 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:44.515 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    732.958µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:54.560 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:16:54.560 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    751.148µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:04.614 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:04.615 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|     842.91µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.123 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.123 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   1.157008ms|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.136 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.136 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   2.366023ms|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/init-admin-password, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.145 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/init-admin-password, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.147 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   4.026037ms|   match|[97;46m POST    [0m /api/init-admin-password   r:/api/init-admin-password
+subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.160 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.222 [1;34m[I][0m  (172.17.0.1) API: [built-in/admin] signed in
+2026/12/22 18:17:14.244 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|  86.109305ms|   match|[97;46m POST    [0m /api/login   r:/api/login
+2026/12/22 18:17:14.257 [1;31m[E][0m  UpdateSessionLastActiveTime failed, error: database is locked (5) (SQLITE_BUSY)
+2026/12/22 18:17:14.257 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   1.047483ms| nomatch|[97;44m GET     [0m /api/get-organization
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.676 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:14.676 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    716.521µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = built-in, subName = admin, method = GET, urlPath = /api/get-organization, obj.Owner = built-in, obj.Name = built-in, result = allow
+2026/12/22 18:17:15.282 [1;34m[I][0m  (172.17.0.1) subOwner = built-in, subName = admin, method = GET, urlPath = /api/get-organization, obj.Owner = built-in, obj.Name = built-in, result = allow
+2026/12/22 18:17:15.289 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   9.235393ms|   match|[97;44m GET     [0m /api/get-organization   r:/api/get-organization
+subOwner = built-in, subName = admin, method = POST, urlPath = /api/update-organization, obj.Owner = built-in, obj.Name = built-in, result = allow
+2026/12/22 18:17:15.316 [1;34m[I][0m  (172.17.0.1) subOwner = built-in, subName = admin, method = POST, urlPath = /api/update-organization, obj.Owner = built-in, obj.Name = built-in, result = allow
+2026/12/22 18:17:15.340 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|  26.010582ms|   match|[97;46m POST    [0m /api/update-organization   r:/api/update-organization
+2026/12/22 18:17:15.353 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|    722.442µs| nomatch|[97;44m GET     [0m /api/get-application
+subOwner = built-in, subName = admin, method = GET, urlPath = /api/get-application, obj.Owner = admin, obj.Name = app-built-in, result = allow
+2026/12/22 18:17:16.366 [1;34m[I][0m  (172.17.0.1) subOwner = built-in, subName = admin, method = GET, urlPath = /api/get-application, obj.Owner = admin, obj.Name = app-built-in, result = allow
+2026/12/22 18:17:16.369 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|     3.5411ms|   match|[97;44m GET     [0m /api/get-application   r:/api/get-application
+subOwner = built-in, subName = admin, method = GET, urlPath = /api/get-cert, obj.Owner = admin, obj.Name = cert-built-in, result = allow
+2026/12/22 18:17:16.388 [1;34m[I][0m  (172.17.0.1) subOwner = built-in, subName = admin, method = GET, urlPath = /api/get-cert, obj.Owner = admin, obj.Name = cert-built-in, result = allow
+2026/12/22 18:17:16.390 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   3.439368ms|   match|[97;44m GET     [0m /api/get-cert   r:/api/get-cert
+subOwner = built-in, subName = admin, method = POST, urlPath = /api/add-cert, obj.Owner = built-in, obj.Name = cert-openagent, result = allow
+2026/12/22 18:17:16.416 [1;34m[I][0m  (172.17.0.1) subOwner = built-in, subName = admin, method = POST, urlPath = /api/add-cert, obj.Owner = built-in, obj.Name = cert-openagent, result = allow
+2026/12/22 18:17:16.422 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   9.942569ms|   match|[97;46m POST    [0m /api/add-cert   r:/api/add-cert
+subOwner = built-in, subName = admin, method = POST, urlPath = /api/update-application, obj.Owner = built-in, obj.Name = app-built-in, result = allow
+2026/12/22 18:17:16.444 [1;34m[I][0m  (172.17.0.1) subOwner = built-in, subName = admin, method = POST, urlPath = /api/update-application, obj.Owner = built-in, obj.Name = app-built-in, result = allow
+2026/12/22 18:17:16.463 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|  20.786199ms|   match|[97;46m POST    [0m /api/update-application   r:/api/update-application
+2026/12/22 18:17:16.473 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|    894.303µs| nomatch|[97;46m POST    [0m /api/add-user
+subOwner = built-in, subName = admin, method = POST, urlPath = /api/add-user, obj.Owner = built-in, obj.Name = teacher1, result = allow
+2026/12/22 18:17:17.489 [1;34m[I][0m  (172.17.0.1) subOwner = built-in, subName = admin, method = POST, urlPath = /api/add-user, obj.Owner = built-in, obj.Name = teacher1, result = allow
+2026/12/22 18:17:17.495 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   8.963192ms|   match|[97;46m POST    [0m /api/add-user   r:/api/add-user
+subOwner = built-in, subName = admin, method = POST, urlPath = /api/add-user, obj.Owner = built-in, obj.Name = victim1, result = allow
+2026/12/22 18:17:17.513 [1;34m[I][0m  (172.17.0.1) subOwner = built-in, subName = admin, method = POST, urlPath = /api/add-user, obj.Owner = built-in, obj.Name = victim1, result = allow
+2026/12/22 18:17:17.518 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   7.856614ms|   match|[97;46m POST    [0m /api/add-user   r:/api/add-user
+subOwner = app, subName = app-built-in, method = GET, urlPath = /api/get-application, obj.Owner = admin, obj.Name = app-built-in, result = allow
+2026/12/22 18:17:21.448 [1;34m[I][0m  (172.17.0.1) subOwner = app, subName = app-built-in, method = GET, urlPath = /api/get-application, obj.Owner = admin, obj.Name = app-built-in, result = allow
+2026/12/22 18:17:21.454 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   9.528677ms|   match|[97;44m GET     [0m /api/get-application   r:/api/get-application
+subOwner = app, subName = app-built-in, method = GET, urlPath = /api/get-cert, obj.Owner = built-in, obj.Name = cert-openagent, result = allow
+2026/12/22 18:17:21.459 [1;34m[I][0m  (172.17.0.1) subOwner = app, subName = app-built-in, method = GET, urlPath = /api/get-cert, obj.Owner = built-in, obj.Name = cert-openagent, result = allow
+2026/12/22 18:17:21.462 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|   5.699119ms|   match|[97;44m GET     [0m /api/get-cert   r:/api/get-cert
+subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:24.617 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:24.719 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    491.181µs| nomatch|[97;44m GET     [0m /api/health
+2026/12/22 18:17:24.738 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m| 121.280547ms|   match|[97;46m POST    [0m /api/login   r:/api/login
+subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login/oauth, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:24.755 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login/oauth, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:24.782 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|  28.906299ms|   match|[97;46m POST    [0m /api/login/oauth/access_token   r:/api/login/oauth/access_token
+subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:25.088 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:25.207 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m| 119.779481ms|   match|[97;46m POST    [0m /api/login   r:/api/login
+2026/12/22 18:17:25.217 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|    560.781µs| nomatch|[97;46m POST    [0m /api/login/oauth/access_token
+subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:26.310 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:26.425 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m| 115.572399ms|   match|[97;46m POST    [0m /api/login   r:/api/login
+subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login/oauth, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:26.442 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login/oauth, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:26.468 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|  28.070189ms|   match|[97;46m POST    [0m /api/login/oauth/access_token   r:/api/login/oauth/access_token
+subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:28.854 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:28.971 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m| 117.414165ms|   match|[97;46m POST    [0m /api/login   r:/api/login
+subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login/oauth, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:28.990 [1;34m[I][0m  (172.17.0.1) subOwner = anonymous, subName = anonymous, method = POST, urlPath = /api/login/oauth, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:29.018 [1;44m[D][0m  |     172.17.0.1|[97;42m 200 [0m|    28.5243ms|   match|[97;46m POST    [0m /api/login/oauth/access_token   r:/api/login/oauth/access_token
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:34.779 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:34.779 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    713.595µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:44.842 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:44.842 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|   1.087486ms|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:54.907 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:17:54.907 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    776.924µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:04.964 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:04.964 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    757.611µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:15.025 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:15.025 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    767.148µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:25.085 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:25.085 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    764.645µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:35.143 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:35.143 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    738.419µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:45.190 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:45.190 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    779.142µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:55.248 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:18:55.248 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    797.076µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:19:05.316 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:19:05.316 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    811.702µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:19:15.396 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:19:15.396 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    708.992µs|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:19:25.460 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:19:25.460 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|   1.142053ms|   match|[97;44m GET     [0m /api/health   r:/api/health
+subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:19:35.516 [1;34m[I][0m  (127.0.0.1) subOwner = anonymous, subName = anonymous, method = GET, urlPath = /api/health, obj.Owner = , obj.Name = , result = allow
+2026/12/22 18:19:35.516 [1;44m[D][0m  |      127.0.0.1|[97;42m 200 [0m|    812.007µs|   match|[97;44m GET     [0m /api/health   r:/api/health

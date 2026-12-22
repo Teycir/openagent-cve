@@ -1,0 +1,3 @@
+FRESH_SIGNIN_OK hash=$2a$10$wIvKPwnbo0K9sWOXJ6klIuz/KsPWNgpEt6t6zos02D/dVigdIpHP.
+RESTART_SIGNIN_OK hash=$2a$10$wIvKPwnbo0K9sWOXJ6klIuz/KsPWNgpEt6t6zos02D/dVigdIpHP. same=yes
+UPGRADE_SIGNIN_OK hash=$2a$10$wIvKPwnbo0K9sWOXJ6klIuz/KsPWNgpEt6t6zos02D/dVigdIpHP. same=yes

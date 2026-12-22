@@ -1,0 +1,30 @@
+Official release binary provenance (captured 2026-12-22)
+---------------------------------------------------------
+Source repo: https://github.com/the-open-agent/openagent
+
+v2.94.3
+  checksums asset: https://github.com/the-open-agent/openagent/releases/download/v2.94.3/openagent_2.94.3_checksums.txt
+  binary asset:    https://github.com/the-open-agent/openagent/releases/download/v2.94.3/openagent_linux_x86_64
+  publisher checksum file stored: evidence/captures/release/publisher_checksums_v2.94.3.txt
+  publisher checksum file sha256: d523c7a1647000525946ff54cd4104f75747ccd2683d1cc4fac646b9d12638d8
+  downloaded binary sha256:       3eda0c1e26f14e100cb78cb4a1254ed9455cb028d025aa03aecc0aa6b6f643ff
+  expected publisher sha256:      3eda0c1e26f14e100cb78cb4a1254ed9455cb028d025aa03aecc0aa6b6f643ff
+  verification: MATCH
+
+v2.94.4
+  checksums asset: https://github.com/the-open-agent/openagent/releases/download/v2.94.4/openagent_2.94.4_checksums.txt
+  binary asset:    https://github.com/the-open-agent/openagent/releases/download/v2.94.4/openagent_linux_x86_64
+  publisher checksum file stored: evidence/captures/release/publisher_checksums_v2.94.4.txt
+  publisher checksum file sha256: 83a184fd0ecb375305266359af875d414ab2924eeb32224d8999a7d2d2bb36a5
+  downloaded binary sha256:       b572a4781cf9fa29af4d74a76137c5074693b34e671869afdc128cacdbd1a9c1
+  expected publisher sha256:      b572a4781cf9fa29af4d74a76137c5074693b34e671869afdc128cacdbd1a9c1
+  verification: MATCH
+
+v2.95.1
+  checksums asset: https://github.com/the-open-agent/openagent/releases/download/v2.95.1/openagent_2.95.1_checksums.txt
+  binary asset:    https://github.com/the-open-agent/openagent/releases/download/v2.95.1/openagent_linux_x86_64
+  publisher checksum file stored: evidence/captures/release/publisher_checksums_v2.95.1.txt
+  publisher checksum file sha256: 63966531e9a295031459e5fff8e7a417cec33aecd75641de384266cf41c31d49
+  downloaded binary sha256:       5802b1ede90ef94dfc06a2262652e1ec5cf7c7181481377b84a42bedea600025
+  expected publisher sha256:      5802b1ede90ef94dfc06a2262652e1ec5cf7c7181481377b84a42bedea600025
+  verification: MATCH

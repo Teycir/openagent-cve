@@ -1,0 +1,2 @@
+FRESH_SIGNIN_OK hash=$2a$10$TBxcXfQalHublWjXFW36WOte.FwaT.keKfjb38m5Zl72V2kv3rbke
+RESTART_SIGNIN_OK hash=$2a$10$TBxcXfQalHublWjXFW36WOte.FwaT.keKfjb38m5Zl72V2kv3rbke same=yes

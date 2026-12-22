@@ -1,0 +1,32 @@
+  PASS: Casdoor reachable
+  PASS: Casdoor admin login
+  PASS: org hasPrivilegeConsent=true
+  PASS: app credentials read (clientId=453d66a86372fbc800d4)
+  PASS: cert-openagent present in built-in org
+  PASS: app updated (redirectUris, grantTypes, cert-openagent)
+  PASS: user built-in/teacher1 ready (type chat-admin, isAdmin=false)
+  PASS: user built-in/victim1 ready (independent tenant, type chat-admin, isAdmin=false)
+
+[18:08:32Z] using pre-built openagent binary: /tmp/opencode/release-bin/openagent_2.94.4
+
+[18:08:32Z] starting openagent on http://127.0.0.1:14000
+  PASS: openagent running with Casdoor issuer
+  PASS: mock embedding server on 127.0.0.1:19001
+  PASS: isolated SSRF target on separate private address 172.30.0.10:19002
+  PASS: openagent admin session via Casdoor
+  PASS: embedding/model providers registered
+  PASS: teacher1 Casdoor signin -> type=chat-admin, isAdmin=false
+  PASS: teacher1 denied on global-only /api/get-global-sites
+  EXFILTRATED: 'root\n\nhttpport = 14000\nappname = openagent\ncontrolled_deployment_marker = OA_CONTROLLED_CONFIG_MARKER_9f4c2a\nmysql_dsn = root:NOT_A_REAL_DB_PASSWORD@tcp(127.0.0'
+  PASS: teacher1 read pre-existing controlled-deployment config marker outside storage root
+  EXFILTRATED: 'root\n\n{"internal":"ssrf-internal-marker-SSRF_INTERNAL_456"}'
+  PASS: teacher1 SSRF to isolated internal service 172.30.0.10:19002 exfiltrated
+  PASS: victim1 Casdoor signin -> independent tenant (type=chat-admin, isAdmin=false)
+  VICTIM BEFORE: 'root\n\nVICTIM_ORIGINAL_MARKER_4d1e8b'
+  PASS: victim1 own-store vector readable before attack
+  VICTIM AFTER: 'root\n\nPOISONED_BY_TEACHER_7c3a91'
+  ORIGINAL_DELETED: False
+  PASS: teacher1 poisoned victim1 store (deletion not required on this build: EXPECT_DELETE=0)
+  PASS: teacher1 reads poisoned victim-store vector via /api/get-global-vectors
+
+[+] ALL REAL-CASDOOR CHECKS PASSED — artifacts in /tmp/opencode/oa-casdoor-rel-2.94.4

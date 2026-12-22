@@ -1,0 +1,5 @@
+OpenAgent: connecting to database [driver=sqlite3, dsn=/tmp/opencode/oa-casdoor-repro/oa.db, db=openagent]
+AI models: 0: (none)
+storage providers: 2: provider-image-built-in, provider-storage-built-in
+tools: 10: browser_use, gui, local_file, office, shell, time, video_download, web_browser, web_fetch, web_search
+MCP servers: 1: browser_use_cloud

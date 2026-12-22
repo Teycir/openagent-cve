@@ -1,0 +1,8 @@
+== Casdoor users
+owner=built-in name=teacher1 type=chat-admin is_admin=0 signup_application=app-built-in
+owner=built-in name=victim1 type=chat-admin is_admin=0 signup_application=app-built-in
+== openagent stores
+owner=admin name=store-built-in
+owner=victim1 name=tenant-victim-store
+== openagent vectors for tenant-victim-store / victim-doc.md
+owner=admin store=tenant-victim-store file=victim-doc.md vector=vector_7c6ysu text='root\n\nPOISONED_BY_TEACHER_7c3a91'

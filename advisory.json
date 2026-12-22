@@ -4,6 +4,8 @@
   "vendor": "the-open-agent",
   "product": "openagent",
   "repository": "https://github.com/the-open-agent/openagent",
+  "as_of": "2026-12-22",
+  "fix_status": "No fix recorded as of 2026-12-22; master 4537a5a791fb is unchanged at RefreshFileVectors and the default admin/123 paths.",
   "website": "https://openagentai.org/",
   "security_contact": "admin@openagentai.org (per SECURITY.md)",
   "audited_commit": "4537a5a791fb25cb33197786bb0ab71d8dda275d",
@@ -19,7 +21,7 @@
       "CWE-918",
       "CWE-862"
     ],
-    "note": "Researcher-assigned estimate; S:C reflects reading files outside the caller's authorization scope. Alternative S:U vector AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N scores 7.1. CNA may rescore."
+    "note": "Researcher-assigned estimate; verified with cvss library (8.5). S:C reflects reading files outside the caller's authorization scope. Alternative S:U vector AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N scores 7.1. Reassessed I:L vs I:H after cross-tenant poisoning proof: I:H vector CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N scores 9.6 and is arguable because another tenant's retrieved content changes (and master deletes the original vector); I:L is kept conservatively because the rows are derived embeddings, the source file remains, and release tags do not delete the original vector. CNA should decide."
   },
   "findings": [
     {
@@ -34,17 +36,38 @@
         "CWE-918",
         "CWE-862"
       ],
-      "status": "verified end-to-end over HTTP 2026-12-22 with role-accurate sessions: admin (default creds), forged store-admin (chat-admin, IsAdmin=false — denied on global endpoints, allowed here, exfiltrated file + SSRF response), and regular user (denied). See pocs/e2e_reproduce.sh + forge_storeadmin_session.go",
+      "status": "verified end-to-end 2026-12-22 with real Casdoor OAuth (attacker built-in/teacher1, type=chat-admin, isAdmin=false; denied on /api/get-global-sites). Demonstrated: controlled-deployment app.conf marker read outside storage root; SSRF to a separate isolated Docker container (172.30.0.10:19002, bridge network oa-ssrf-net); cross-tenant poisoning of victim1/tenant-victim-store with victim retrieval; cross-tenant deletion of the victim's original vector on master 4537a5a. Official release binaries v2.94.3, v2.94.4, v2.95.1 also pass the full real-Casdoor script (poisoning verified; on those tags cross-tenant deletion does not occur because DeleteVectorsByFile filters by store.Owner while vectors use owner=admin). See pocs/casdoor_reproduce.sh and evidence/captures/casdoor-real/, evidence/captures/release/.",
       "summary": "POST /api/refresh-file-vectors accepts an attacker-controlled File record (owner, store, name, url) with no ownership check. object.RefreshFileVectors loads the store from the supplied owner/store, deletes existing vectors for the file, and calls AddVectorsForFile -> txt.GetParsedTextFromUrl(file.Url). A non-http url is treated as a local filesystem path (os.ReadFile via getTextFromPlain), and an http(s) url is fetched with util.DownloadFile via proxy.GetHttpClient — the trusted client without the public-IP checks applied by GetParsedTextFromUntrustedUrl/DownloadUntrustedFile. The parsed text is embedded and stored as a Vector row whose text field is returned unfiltered by GET /api/get-global-vectors (also not in the store-admin deny list).",
       "attacker": "Any signed-in store-admin: Casdoor user type 'chat-admin' or user tag '教师'/'家长' (util.IsStoreAdmin). Not a global admin. authz grants store-admin '*' allow minus an explicit deny list that omits /api/refresh-file-vectors, /api/get-global-vectors, and /api/get-vectors.",
       "impact": [
-        "Arbitrary local file read on the server (e.g. conf/app.conf with DB credentials, /etc/passwd, /proc/self/environ) — contents exfiltrated through the vector text field",
-        "SSRF to internal network addresses with full response-body exfiltration via the same vector channel",
-        "Deletion of existing vectors for any file in any store (integrity loss)",
-        "Insertion of attacker-chosen text as embeddings into a store knowledge base (RAG poisoning)"
+        "Arbitrary local file read on the server (e.g. conf/app.conf with DB credentials, /etc/passwd, /proc/self/environ) — contents exfiltrated through the vector text field; verified against a pre-existing controlled-deployment app.conf marker outside the storage root",
+        "SSRF to internal network addresses with full response-body exfiltration via the same vector channel; verified against a separate isolated Docker container on private bridge IP 172.30.0.10:19002",
+        "Insertion of attacker-chosen text as embeddings into an independent tenant's store knowledge base (RAG poisoning); verified with teacher1 poisoning victim1/tenant-victim-store and victim retrieval",
+        "Vector deletion: on master 4537a5a the victim's original vector is deleted and replaced; on release tags v2.94.3/v2.94.4/v2.95.1 the owner-scoped DeleteVectorsByFile does not delete admin-owned vectors from another owner's store, but poisoning insertion still succeeds"
       ],
       "prerequisite": "Target store must have a working embedding provider and model provider configured; AddVectorsForFile returns early otherwise. Most RAG-enabled deployments qualify.",
       "evidence": [
+        "evidence/captures/casdoor-real/casdoor_reproduce_output.txt",
+        "evidence/captures/casdoor-real/casdoor_reproduce_custom_ports_output.txt",
+        "evidence/captures/casdoor-real/teacher_signin.json",
+        "evidence/captures/casdoor-real/victim_signin.json",
+        "evidence/captures/casdoor-real/global_sites_denied.json",
+        "evidence/captures/casdoor-real/vectors_local.json",
+        "evidence/captures/casdoor-real/vectors_ssrf.json",
+        "evidence/captures/casdoor-real/vectors_victim_before.json",
+        "evidence/captures/casdoor-real/vectors_victim_after.json",
+        "evidence/captures/casdoor-real/vectors_after_poison.json",
+        "evidence/captures/casdoor-real/casdoor_db_state.txt",
+        "evidence/captures/casdoor-real/casdoor_app_config.json",
+        "evidence/captures/release/rag_casdoor_v2.94.3.txt",
+        "evidence/captures/release/rag_casdoor_v2.94.4.txt",
+        "evidence/captures/release/rag_casdoor_v2.95.1.txt",
+        "evidence/captures/release/version_boundary_source.txt",
+        "evidence/captures/release/release_binaries_sha256.txt",
+        "evidence/captures/release/release_provenance.txt",
+        "evidence/captures/release/publisher_checksums_v2.94.3.txt",
+        "evidence/captures/release/publisher_checksums_v2.94.4.txt",
+        "evidence/captures/release/publisher_checksums_v2.95.1.txt",
         "evidence/captures/oa-refresh-file-vectors.txt",
         "evidence/captures/oa-lfr-ssrf-path.txt",
         "evidence/captures/oa-authz-vectors.txt",
@@ -63,7 +86,18 @@
         "routers/authz_filter.go permissionFilter + authz/authz.go store-admin '*' allow; endpoints absent from deny list",
         "controllers/vector.go:31-37 GetGlobalVectors — no owner filter; object/vector.go Vector.Text mediumtext"
       ],
-      "intended_use_note": "file.Url legitimately holds storage-provider URLs only: local paths confined to the storage root ($CWD/files) for Local File System provider, or https CDN URLs for cloud providers. The endpoint accepts arbitrary absolute paths outside the root and arbitrary http(s) URLs with no validation. No user-facing feature supplies such URLs legitimately. See cve-submission/triager-objections.md"
+      "intended_use_note": "file.Url legitimately holds storage-provider URLs only: local paths confined to the storage root ($CWD/files) for Local File System provider, or https CDN URLs for cloud providers. The endpoint accepts arbitrary absolute paths outside the root and arbitrary http(s) URLs with no validation. No user-facing feature supplies such URLs legitimately. See cve-submission/triager-objections.md",
+      "affected_versions": "v1.742.0 through v2.95.1 and master (commit 4537a5a791fb25cb33197786bb0ab71d8dda275d). The /api/refresh-file-vectors route first appears in v1.742.0 (v1.741.0 has no such route); chat-admin was already counted as admin by util.IsAdmin from v1.732.3, so store-admins could reach it from v1.742.0. v2.94.4 introduced a separate store-admin Casbin role whose deny list omitted the vector endpoints. Official release binaries v2.94.3, v2.94.4 and v2.95.1 verified vulnerable; v1.x tags have no official binaries and were checked from source tags. Cross-tenant deletion is present on master 4537a5a; release tags keep the original vector but allow poisoning insertion.",
+      "release_verification": {
+        "binaries": [
+          "v2.94.3",
+          "v2.94.4",
+          "v2.95.1"
+        ],
+        "result": "all passed real-Casdoor script with EXPECT_DELETE=0; LFR, isolated SSRF, cross-tenant poisoning verified; cross-tenant deletion ORIGINAL_DELETED=False on release tags, True on master 4537a5a",
+        "checksums": "evidence/captures/release/release_binaries_sha256.txt"
+      },
+      "version_note_deletion": "On master 4537a5a DeleteVectorsByFile(storeName,fileKey) ignores owner, so cross-tenant deletion works. On release tags v2.94.3/v2.94.4/v2.95.1 DeleteVectorsByFile(owner,storeName,fileKey) filters by store.Owner, while vectors are created with Owner=admin; cross-tenant refresh therefore leaves the victim's old vector and adds the poisoned vector."
     },
     {
       "id": "OA-AUTH-01",
@@ -75,9 +109,19 @@
         "CWE-798",
         "CWE-1392"
       ],
-      "status": "verified end-to-end 2026-12-22: POST /api/signin {\"username\":\"admin\",\"password\":\"123\"} returned status:ok with session on a fresh instance (see evidence/captures/oa-e2e-script-output.txt)",
+      "status": "verified end-to-end 2026-12-22 on official release binaries v2.94.3, v2.94.4, v2.95.1 with fresh SQLite instance and no Casdoor issuer: POST /api/signin {\"username\":\"admin\",\"password\":\"123\"} returned status:ok with session; bcrypt hash unchanged after restart; v2.94.4 -> v2.95.1 upgrade on the same DB kept the same hash and credentials working (password preserved, not regenerated). Source tags: InitUsers admin/123 first appears in v1.778.0; v1.777.3 has no InitUsers.",
       "summary": "object.InitUsers() (called from object/init.go:42 at startup) creates user 'admin' with password '123' whenever IsSigninEnabled() is true — i.e. whenever no Casdoor issuer is configured, which is the default local-signin deployment. POST /api/signin routes to signinWithPassword (controllers/signin.go:151) which calls object.VerifyUser with no additional checks, so the shipped credentials work remotely, not only via the loopback-gated auto-login convenience path.",
       "evidence": [
+        "evidence/captures/release/auth_default_admin_v2.94.3.txt",
+        "evidence/captures/release/auth_default_admin_v2.94.4.txt",
+        "evidence/captures/release/auth_default_admin_v2.95.1.txt",
+        "evidence/captures/release/version_boundary_source.txt",
+        "evidence/captures/release/release_binaries_sha256.txt",
+        "evidence/captures/release/release_provenance.txt",
+        "evidence/captures/release/publisher_checksums_v2.94.3.txt",
+        "evidence/captures/release/publisher_checksums_v2.94.4.txt",
+        "evidence/captures/release/publisher_checksums_v2.95.1.txt",
+        "evidence/captures/oa-default-signin-config.txt",
         "evidence/captures/oa-default-credentials.txt",
         "evidence/captures/oa-signin-path.txt",
         "evidence/captures/oa-e2e-script-output.txt"
@@ -88,7 +132,23 @@
         "controllers/account.go:97-107 Signin — password path when code/state empty",
         "controllers/signin.go:151-215 signinWithPassword — VerifyUser, startUserSession",
         "object/init.go:42 — InitUsers() at startup"
-      ]
+      ],
+      "affected_versions": "v1.778.0 through v2.95.1 and master (commit 4537a5a791fb25cb33197786bb0ab71d8dda275d). InitUsers creating admin/123 first appears in v1.778.0 (2026-04-29); v1.777.3 has no InitUsers. Official release binaries v2.94.3, v2.94.4 and v2.95.1 verified for fresh install, restart persistence and v2.94.4->v2.95.1 upgrade persistence. v1.x tags have no official binaries and were checked from source tags.",
+      "deployment_assumptions": [
+        "Shipped conf/app.conf has issuer empty and runmode=dev, so IsSigninEnabled() is true and InitUsers() creates admin/123 on fresh startup (capture: evidence/captures/oa-default-signin-config.txt)",
+        "If a Casdoor issuer is configured, InitUsers() returns early and the finding does not apply",
+        "Backend port (default 14000) is reachable by the attacker",
+        "Deployment did not replace the default password or pre-create the admin user before exposure"
+      ],
+      "release_verification": {
+        "binaries": [
+          "v2.94.3",
+          "v2.94.4",
+          "v2.95.1"
+        ],
+        "result": "fresh signin OK, restart signin OK with identical bcrypt hash, v2.94.4->v2.95.1 upgrade signin OK with identical hash",
+        "checksums": "evidence/captures/release/release_provenance.txt"
+      }
     },
     {
       "id": "OA-AUTH-02",
@@ -99,7 +159,7 @@
       "cwe": [
         "CWE-307"
       ],
-      "status": "source-verified; grep for attempt/lockout/captcha/throttle/login-log across controllers/ and object/ returns no auth-path matches",
+      "status": "dropped as independent finding. Source-verified absence of rate limiting/lockout/audit on the password sign-in path; kept only as supporting hardening context for OA-AUTH-01.",
       "evidence": [
         "evidence/captures/oa-no-ratelimit-grep.txt"
       ],
@@ -107,7 +167,9 @@
         "controllers/signin.go:151 signinWithPassword — no throttling before VerifyUser",
         "controllers/account.go:97 Signin — no attempt counting",
         "routers/router.go — /api/signin has no rate-limit filter (UploadRateLimitFilter covers uploads only)"
-      ]
+      ],
+      "claimed": false,
+      "disposition": "dropped as independent CVE candidate; supporting hardening note only (per review 2026-12-22)"
     }
   ],
   "areas_checked_no_finding": [
@@ -120,5 +182,12 @@
     "vendor_contact": "admin@openagentai.org (per SECURITY.md)",
     "status": "not yet reported",
     "cve": null
-  }
+  },
+  "claimed_findings": [
+    "OA-RAG-01",
+    "OA-AUTH-01"
+  ],
+  "dropped_findings": [
+    "OA-AUTH-02"
+  ]
 }

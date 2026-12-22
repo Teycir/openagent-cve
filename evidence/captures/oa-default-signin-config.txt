@@ -1,0 +1,47 @@
+=== conf/app.conf shipped defaults at commit 4537a5a791fb25cb33197786bb0ab71d8dda275d ===
+     1	appname = openagent
+     2	httpport = 14000
+     3	runmode = dev
+     4	driverName = mysql
+     5	dataSourceName = root:123456@tcp(localhost:3306)/
+     6	dbName = casibase
+     7	redisEndpoint =
+     8	isDemoMode = false
+     9	issuer =
+    10	clientId =
+    11	clientSecret =
+    12	ipParsingMode = ""
+    13	parentDbName = ""
+    14	socks5Proxy = "127.0.0.1:10808"
+
+=== object/user.go IsSigninEnabled and InitUsers ===
+    50	func IsSigninEnabled() bool {
+    51		// Local password sign-in (with its default admin account) must be off whenever Casdoor is
+    52		// configured, whichever of "issuer" or the legacy "casdoorEndpoint" keys was used.
+    53		return conf.GetIssuer() == ""
+    54	}
+   235	func InitUsers() {
+   236		if !IsSigninEnabled() {
+   237			return
+   238		}
+   239	
+   240		password := "123"
+   241		username := "admin"
+   242		user, err := GetUser(username)
+   243		if err != nil {
+   244			panic(err)
+   245		}
+   246		if user != nil {
+   247			return
+   248		}
+   249	
+   250		_, err = AddUser(&User{
+   251			Name:        username,
+   252			DisplayName: "Admin",
+   253		}, password)
+   254		if err != nil {
+   255			panic(err)
+   256		}
+
+Interpretation: issuer is empty in the shipped conf/app.conf, so IsSigninEnabled() returns true.
+InitUsers() then creates admin/123 on fresh startup. If issuer is set (Casdoor configured), InitUsers() returns early.

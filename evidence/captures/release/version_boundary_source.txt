@@ -1,0 +1,105 @@
+Version boundary source evidence (the-open-agent/openagent)
+Generated: 2026-12-22T18:17:31Z
+
+== OA-RAG-01: endpoint first appears in v1.742.0
+-- v1.741.0 routers/router.go refresh-file-vectors:
+(none)
+-- v1.742.0 routers/router.go refresh-file-vectors:
+79:	beego.Router("/api/refresh-file-vectors", &controllers.ApiController{}, "POST:RefreshFileVectors")
+-- v1.742.0 controllers/file.go RefreshFileVectors:
+197:func (c *ApiController) RefreshFileVectors() {
+198-	var file object.File
+199-	err := json.Unmarshal(c.Ctx.Input.RequestBody, &file)
+200-	if err != nil {
+201-		c.ResponseError(err.Error())
+202-		return
+203-	}
+204-
+205-	ok, err := object.RefreshFileVectors(&file, c.GetAcceptLanguage())
+206-	if err != nil {
+207-		c.ResponseError(err.Error())
+208-		return
+209-	}
+210-
+211-	c.ResponseOk(ok)
+212-}
+
+== chat-admin counted as admin from v1.732.3 (util/permission.go IsAdmin)
+33:func IsAdmin(user *casdoorsdk.User) bool {
+34-	if user == nil {
+35-		return false
+36-	}
+37-	return user.IsAdmin || user.Type == UserTypeChatAdmin || user.Tag == "教师"
+38-}
+39-
+40-// IsVideoNormalUser checks if the user has the video-normal-user role
+41-func IsVideoNormalUser(user *casdoorsdk.User) bool {
+
+== v2.94.3: chat-admin is role admin in Casbin (authz_filter.go)
+
+	user := GetSessionUser(ctx)
+
+	var role string
+	switch {
+	case util.IsAdmin(user):
+		role = "admin"
+	case user != nil:
+		role = "user"
+	default:
+		role = "anonymous"
+	}
+
+	if !authz.IsAllowed(role, method, urlPath) {
+		responseError(ctx, "auth:this operation requires admin privilege")
+	}
+}
+
+== v2.94.4: distinct store-admin policy + deny list omits vector endpoints
+47:p, store-admin, *, *, allow
+-- controller still has no ownership check:
+func (c *ApiController) RefreshFileVectors() {
+	var file object.File
+	err := json.Unmarshal(c.Ctx.Input.RequestBody, &file)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	ok, err := object.RefreshFileVectors(&file, c.GetAcceptLanguage())
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	c.ResponseOk(ok)
+}
+
+== Cross-tenant delete behavior: v2.94.4/v2.95.1 filter by owner, audited master does not
+-- v2.95.1:
+176:func DeleteVectorsByFile(owner string, storeName string, fileKey string) (bool, error) {
+177-	affected, err := adapter.engine.Where("owner = ? AND store = ? AND file = ?", owner, storeName, fileKey).Delete(&Vector{})
+178-	if err != nil {
+179-		return false, err
+180-	}
+181-
+182-	return affected != 0, nil
+183-}
+184-
+-- 4537a5a:
+176:func DeleteVectorsByFile(storeName string, fileKey string) (bool, error) {
+177-	affected, err := adapter.engine.Where("store = ? AND file = ?", storeName, fileKey).Delete(&Vector{})
+178-	if err != nil {
+179-		return false, err
+180-	}
+181-
+182-	return affected != 0, nil
+183-}
+184-
+
+== OA-AUTH-01: InitUsers admin/123 first appears in v1.778.0
+-- v1.777.3 object/user.go InitUsers:
+(none)
+-- v1.778.0 object/user.go InitUsers:
+233:func InitUsers() {
+238:	password := "123"
+239:	username := "admin"
