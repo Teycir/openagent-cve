@@ -97,7 +97,12 @@
         "result": "all passed real-Casdoor script with EXPECT_DELETE=0; LFR, isolated SSRF, cross-tenant poisoning verified; cross-tenant deletion ORIGINAL_DELETED=False on release tags, True on master 4537a5a",
         "checksums": "evidence/captures/release/release_binaries_sha256.txt"
       },
-      "version_note_deletion": "On master 4537a5a DeleteVectorsByFile(storeName,fileKey) ignores owner, so cross-tenant deletion works. On release tags v2.94.3/v2.94.4/v2.95.1 DeleteVectorsByFile(owner,storeName,fileKey) filters by store.Owner, while vectors are created with Owner=admin; cross-tenant refresh therefore leaves the victim's old vector and adds the poisoned vector."
+      "version_note_deletion": "On master 4537a5a DeleteVectorsByFile(storeName,fileKey) ignores owner, so cross-tenant deletion works. On release tags v2.94.3/v2.94.4/v2.95.1 DeleteVectorsByFile(owner,storeName,fileKey) filters by store.Owner, while vectors are created with Owner=admin; cross-tenant refresh therefore leaves the victim's old vector and adds the poisoned vector.",
+      "third_party_submission": {
+        "service": "VulnCheck",
+        "id": "631ac2a8-5d87-437a-ae59-29c3a4e9b835",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "OA-AUTH-01",

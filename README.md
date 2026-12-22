@@ -104,6 +104,7 @@ Captures: `evidence/captures/casdoor-real/` and `evidence/captures/release/`.
 | 2026-12-22 | OA-AUTH-02 dropped as an independent finding; two separate submission packages prepared | [`cve-submission/README.md`](cve-submission/README.md) |
 | 2026-12-22 | Research pack published publicly at https://github.com/Teycir/openagent-cve | this repository |
 | 2026-12-22 19:01 | Vendor notice sent from `teycir@protonmail.com` to `admin@openagentai.org`; awaiting acknowledgement | [`disclosure/sent/2026-12-22-vendor-notice-openagentai.eml`](disclosure/sent/2026-12-22-vendor-notice-openagentai.eml) |
+| 2026-12-22 | OA-RAG-01 submitted to VulnCheck; submission ID `631ac2a8-5d87-437a-ae59-29c3a4e9b835` | VulnCheck submission |
 
 See [`disclosure/contact-log.md`](disclosure/contact-log.md) for vendor response tracking.
 
