@@ -1,38 +1,31 @@
-# Vendor notice draft — NOT SENT
+# Vendor notice — SENT 2026-12-22 19:01 UTC
 
-**To:** admin@openagentai.org (per upstream SECURITY.md)
-**From:** teycir (https://github.com/Teycir)
-**Subject:** Security report: openagent store-admin LFR/SSRF/tenant poisoning (OA-RAG-01) and shipped admin/123 (OA-AUTH-01)
+Sent copy: [`disclosure/sent/2026-12-22-vendor-notice-openagentai.eml`](../sent/2026-12-22-vendor-notice-openagentai.eml). This file is the pre-send draft text.
 
-Hello,
+**To:** admin@openagentai.org
+**Subject:** Security report: openagent OA-RAG-01 (store-admin LFR/SSRF/KB poisoning) and OA-AUTH-01 (default admin/123)
 
-I am reporting two security issues in the-open-agent/openagent, found at commit
-4537a5a791fb25cb33197786bb0ab71d8dda275d. I have not shared them publicly or
-requested a CVE yet.
+Hello openagent maintainers,
 
-1. OA-RAG-01 (High, CVSS estimated 8.5): any signed-in store-admin can call
-   POST /api/refresh-file-vectors with an attacker-controlled File record.
-   The endpoint has no ownership check. The url field is read as a local file
-   path or fetched with the trusted HTTP client, so it gives arbitrary local
-   file read and SSRF with response exfiltration. Parsed text is stored as a
-   vector and returned by GET /api/get-global-vectors. The caller can also
-   insert attacker text into another tenant's knowledge base. On master the
-   call also deletes the victim's original vector; on release tags v2.94.3,
-   v2.94.4 and v2.95.1 deletion is owner-scoped and the original vector stays
-   while the poisoned vector is added. Affected versions: v1.742.0 through
-   v2.95.1 and master. Release binaries v2.94.3/v2.94.4/v2.95.1 were verified.
+I am reporting two security issues in the-open-agent/openagent, found at commit 4537a5a791fb25cb33197786bb0ab71d8dda275d. The full report, proof-of-concept scripts, and captured evidence are public here:
 
-2. OA-AUTH-01 (Critical, CVSS estimated 9.8): InitUsers() creates user admin
-   with password 123 whenever no Casdoor issuer is configured. The shipped
-   conf/app.conf has issuer empty, so this is the default local-signin setup.
-   POST /api/signin accepts admin/123 remotely. The password is preserved
-   across restart and across a v2.94.4 -> v2.95.1 upgrade. Affected versions:
-   v1.778.0 through v2.95.1 and master. Release binaries v2.94.3/v2.94.4/v2.95.1
-   were verified.
+https://github.com/Teycir/openagent-cve
 
-Reproduction scripts and captured evidence are ready. I can send the full
-report and package for each finding separately. Please tell me the best
-channel and whether you want coordinated disclosure dates.
+1. OA-RAG-01 (High, CVSS 3.1 estimated 8.5, CWE-22/CWE-73/CWE-918/CWE-862)
+   POST /api/refresh-file-vectors accepts a File record from the request body with no ownership check. Any signed-in store-admin can:
+   - read local files outside the storage root,
+   - make server-side requests to internal services and read the response,
+   - insert attacker text into another tenant's knowledge base.
+   On master 4537a5a the same call also deletes the victim's original vector. On release tags v2.94.3, v2.94.4, and v2.95.1, deletion is owner-scoped and the original vector stays, but poisoning still works. Affected versions: v1.742.0 through v2.95.1 and master.
+   Full package: https://github.com/Teycir/openagent-cve/tree/master/cve-submission/OA-RAG-01
+
+2. OA-AUTH-01 (Critical, CVSS 3.1 estimated 9.8, CWE-798/CWE-1392)
+   InitUsers() creates user admin with password 123 when no Casdoor issuer is configured. The shipped conf/app.conf has issuer empty, so this is the default local-signin setup. POST /api/signin accepts admin/123 remotely. The password stays the same after restart and after a v2.94.4 to v2.95.1 upgrade. Affected versions: v1.778.0 through v2.95.1 and master.
+   Full package: https://github.com/Teycir/openagent-cve/tree/master/cve-submission/OA-AUTH-01
+
+I verified both issues on the official Linux x86_64 release binaries v2.94.3, v2.94.4, and v2.95.1, checked against your published checksum files.
+
+Please confirm receipt and tell me if you plan a fix or a security advisory. I am happy to provide more details or coordinate disclosure dates.
 
 Regards,
 teycir

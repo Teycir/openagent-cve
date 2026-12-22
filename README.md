@@ -6,7 +6,7 @@ Audited source: commit `4537a5a791fb25cb33197786bb0ab71d8dda275d` (2026-12-20).
 
 Upstream re-check (2026-12-22): `master` is still `4537a5a791fb`; `RefreshFileVectors` and default `admin`/`123` paths unchanged. Unfixed — see [`evidence/upstream_status_20261222.txt`](evidence/upstream_status_20261222.txt).
 
-> **Disclosure status: NOT SENT.** No vendor contact, CNA submission, or CVE request has been made yet. See `disclosure/contact-log.md`.
+> **Disclosure status: SENT** to admin@openagentai.org on 2026-12-22 19:01 UTC; awaiting acknowledgement. Message copy: [`disclosure/sent/2026-12-22-vendor-notice-openagentai.eml`](disclosure/sent/2026-12-22-vendor-notice-openagentai.eml). No CVE request or CNA submission has been made. See `disclosure/contact-log.md`.
 
 ## Findings
 
@@ -105,7 +105,7 @@ OA_BIN=/tmp/oa-release-bin/openagent_2.95.1 WORK=/tmp/oa-rel EXPECT_DELETE=0 ./p
 | `cve-submission/` | Two submission packages (`OA-RAG-01/`, `OA-AUTH-01/`), advisory draft, self-review |
 | `pocs/` | Proof-of-concept scripts (authorised use only) |
 | `evidence/` | Source excerpts and captured proof (`SHA256SUMS.txt`); release provenance in `evidence/captures/release/` |
-| `disclosure/` | Vendor contact log |
+| `disclosure/` | Vendor contact log and sent message copy (`sent/2026-12-22-vendor-notice-openagentai.eml`) |
 
 ## Rules
 
