@@ -8,6 +8,19 @@ Upstream re-check (2026-12-22): `master` is still `4537a5a791fb`; `RefreshFileVe
 
 > **Disclosure status: SENT** to admin@openagentai.org on 2026-12-22 19:01 UTC; awaiting acknowledgement. Message copy: [`disclosure/sent/2026-12-22-vendor-notice-openagentai.eml`](disclosure/sent/2026-12-22-vendor-notice-openagentai.eml). No CVE request or CNA submission has been made. See `disclosure/contact-log.md`.
 
+## Contents
+
+- [Findings](#findings)
+- [OA-RAG-01 — the primary finding](#oa-rag-01--the-primary-finding)
+- [OA-AUTH-01 — default administrator credentials](#oa-auth-01--default-administrator-credentials)
+- [Not a duplicate — what was verified](#not-a-duplicate--what-was-verified)
+- [Verification summary (2026-12-22)](#verification-summary-2026-12-22)
+- [Reproduce](#reproduce)
+- [Layout](#layout)
+- [Rules](#rules)
+- [Submission packages: OA-RAG-01](cve-submission/OA-RAG-01/README.md) · [OA-AUTH-01](cve-submission/OA-AUTH-01/README.md)
+- [Disclosure contact log](disclosure/contact-log.md) · [Sent vendor notice](disclosure/sent/2026-12-22-vendor-notice-openagentai.eml)
+
 ## Findings
 
 **Two claimed CVE candidates: OA-RAG-01 and OA-AUTH-01.**
