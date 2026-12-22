@@ -19,6 +19,7 @@ Upstream re-check (2026-12-22): `master` is still `4537a5a791fb`; `RefreshFileVe
 - [Reproduce](#reproduce)
 - [Layout](#layout)
 - [Rules](#rules)
+- [License](#license)
 - [Submission packages: OA-RAG-01](cve-submission/OA-RAG-01/README.md) · [OA-AUTH-01](cve-submission/OA-AUTH-01/README.md)
 - [Disclosure contact log](disclosure/contact-log.md) · [Sent vendor notice](disclosure/sent/2026-12-22-vendor-notice-openagentai.eml)
 
@@ -142,3 +143,7 @@ OA_BIN=/tmp/oa-release-bin/openagent_2.95.1 WORK=/tmp/oa-rel EXPECT_DELETE=0 ./p
 - PoCs are for authorised testing of systems you own or have permission to test.
 - CVSS scores are researcher-assigned estimates pending CNA review.
 - Do not edit files covered by `evidence/SHA256SUMS.txt`.
+
+## License
+
+This research pack is licensed under the [MIT License](LICENSE).
