@@ -153,6 +153,11 @@
         ],
         "result": "fresh signin OK, restart signin OK with identical bcrypt hash, v2.94.4->v2.95.1 upgrade signin OK with identical hash",
         "checksums": "evidence/captures/release/release_provenance.txt"
+      },
+      "third_party_submission": {
+        "service": "VulnCheck",
+        "id": "c9b2753d-8128-404b-aa46-6e05f822c238",
+        "date": "2026-12-22"
       }
     },
     {
