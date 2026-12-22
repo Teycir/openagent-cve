@@ -15,6 +15,7 @@ Upstream re-check (2026-12-22): `master` is still `4537a5a791fb`; `RefreshFileVe
 - [OA-AUTH-01 — default administrator credentials](#oa-auth-01--default-administrator-credentials)
 - [Not a duplicate — what was verified](#not-a-duplicate--what-was-verified)
 - [Verification summary (2026-12-22)](#verification-summary-2026-12-22)
+- [Timeline](#timeline)
 - [Reproduce](#reproduce)
 - [Layout](#layout)
 - [Rules](#rules)
@@ -88,6 +89,22 @@ The parsed text is embedded and stored in a `Vector` row (`Text mediumtext`), th
 | Evidence checksums (`evidence/SHA256SUMS.txt`) | PASS |
 
 Captures: `evidence/captures/casdoor-real/` and `evidence/captures/release/`.
+
+## Timeline
+
+| Date (UTC) | Event | Evidence |
+|---|---|---|
+| 2026-12-20 | Source audit of `the-open-agent/openagent` at commit `4537a5a` | [`report_20261221_openagent.md`](cve-submission/report_20261221_openagent.md) |
+| 2026-12-21 | Object-layer proof for OA-RAG-01 passed; research pack assembled | [`pocs/refresh_file_vectors_test.go`](pocs/refresh_file_vectors_test.go) |
+| 2026-12-22 | Full local-signin E2E passed (15 assertions): `admin`/`123` sign-in, local file read, SSRF, vector poisoning | [`pocs/e2e_reproduce.sh`](pocs/e2e_reproduce.sh) |
+| 2026-12-22 | Real Casdoor OAuth reproduction: store-admin `teacher1`, controlled config read, isolated SSRF container, cross-tenant poisoning + master deletion | [`pocs/casdoor_reproduce.sh`](pocs/casdoor_reproduce.sh) |
+| 2026-12-22 | Official release binaries v2.94.3, v2.94.4, v2.95.1 tested and checked against publisher checksums | [`evidence/captures/release/release_provenance.txt`](evidence/captures/release/release_provenance.txt) |
+| 2026-12-22 | Version ranges set from source tags: OA-RAG-01 from v1.742.0; OA-AUTH-01 from v1.778.0 | [`evidence/captures/release/version_boundary_source.txt`](evidence/captures/release/version_boundary_source.txt) |
+| 2026-12-22 | OA-AUTH-02 dropped as an independent finding; two separate submission packages prepared | [`cve-submission/README.md`](cve-submission/README.md) |
+| 2026-12-22 | Research pack published publicly at https://github.com/Teycir/openagent-cve | this repository |
+| 2026-12-22 19:01 | Vendor notice sent from `teycir@protonmail.com` to `admin@openagentai.org`; awaiting acknowledgement | [`disclosure/sent/2026-12-22-vendor-notice-openagentai.eml`](disclosure/sent/2026-12-22-vendor-notice-openagentai.eml) |
+
+See [`disclosure/contact-log.md`](disclosure/contact-log.md) for vendor response tracking.
 
 ## Reproduce
 
