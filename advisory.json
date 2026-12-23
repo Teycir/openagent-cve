@@ -190,11 +190,11 @@
   ],
   "disclosure": {
     "vendor_contact": "admin@openagentai.org (per SECURITY.md)",
-    "status": "reported 2026-12-22 19:01 UTC; awaiting acknowledgement",
+    "status": "reported 2026-12-22 19:01 UTC; vendor mailbox bounced 2026-12-23; follow-up issue the-open-agent/openagent#2517 open",
     "sent_date_utc": "2026-12-22T19:01:30Z",
     "sent_message_copy": "disclosure/sent/2026-12-22-vendor-notice-openagentai.eml",
     "public_report": "https://github.com/Teycir/openagent-cve",
-    "acknowledgement": "awaiting response",
+    "acknowledgement": "bounced — admin@openagentai.org inaccessible; issue https://github.com/the-open-agent/openagent/issues/2517",
     "cve": null
   },
   "claimed_findings": [

@@ -6,7 +6,7 @@ Audited source: commit `4537a5a791fb25cb33197786bb0ab71d8dda275d` (2026-12-20).
 
 Upstream re-check (2026-12-22): `master` is still `4537a5a791fb`; `RefreshFileVectors` and default `admin`/`123` paths unchanged. Unfixed — see [`evidence/upstream_status_20261222.txt`](evidence/upstream_status_20261222.txt).
 
-> **Disclosure status: SENT** to admin@openagentai.org on 2026-12-22 19:01 UTC; awaiting acknowledgement. Message copy: [`disclosure/sent/2026-12-22-vendor-notice-openagentai.eml`](disclosure/sent/2026-12-22-vendor-notice-openagentai.eml). No CVE request or CNA submission has been made. See `disclosure/contact-log.md`.
+> **Disclosure status: BOUNCED** — notice sent to admin@openagentai.org on 2026-12-22 19:01 UTC; mailbox inaccessible, follow-up issue opened at [the-open-agent/openagent#2517](https://github.com/the-open-agent/openagent/issues/2517) on 2026-12-23. Message copy: [`disclosure/sent/2026-12-22-vendor-notice-openagentai.eml`](disclosure/sent/2026-12-22-vendor-notice-openagentai.eml). No CVE request or CNA submission has been made. See `disclosure/contact-log.md`.
 
 ## Contents
 
@@ -106,6 +106,7 @@ Captures: `evidence/captures/casdoor-real/` and `evidence/captures/release/`.
 | 2026-12-22 19:01 | Vendor notice sent from `teycir@protonmail.com` to `admin@openagentai.org`; awaiting acknowledgement | [`disclosure/sent/2026-12-22-vendor-notice-openagentai.eml`](disclosure/sent/2026-12-22-vendor-notice-openagentai.eml) |
 | 2026-12-22 | OA-RAG-01 submitted to VulnCheck; submission ID `631ac2a8-5d87-437a-ae59-29c3a4e9b835` | VulnCheck submission |
 | 2026-12-22 | OA-AUTH-01 submitted to VulnCheck; submission ID `c9b2753d-8128-404b-aa46-6e05f822c238` | VulnCheck submission |
+| 2026-12-23 | Vendor notice to `admin@openagentai.org` bounced — mailbox inaccessible. Follow-up issue opened: [the-open-agent/openagent#2517](https://github.com/the-open-agent/openagent/issues/2517) | [`disclosure/contact-log.md`](disclosure/contact-log.md) |
 
 See [`disclosure/contact-log.md`](disclosure/contact-log.md) for vendor response tracking.
 
