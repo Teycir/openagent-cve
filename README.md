@@ -107,6 +107,7 @@ Captures: `evidence/captures/casdoor-real/` and `evidence/captures/release/`.
 | 2026-12-22 | OA-RAG-01 submitted to VulnCheck; submission ID `631ac2a8-5d87-437a-ae59-29c3a4e9b835` | VulnCheck submission |
 | 2026-12-22 | OA-AUTH-01 submitted to VulnCheck; submission ID `c9b2753d-8128-404b-aa46-6e05f822c238` | VulnCheck submission |
 | 2026-12-23 | Vendor notice to `admin@openagentai.org` bounced — mailbox inaccessible. Follow-up issue opened: [the-open-agent/openagent#2517](https://github.com/the-open-agent/openagent/issues/2517) | [`disclosure/contact-log.md`](disclosure/contact-log.md) |
+| 2026-12-23 09:46 | Report forwarded to maintainer `hsluoyz@gmail.com` (Yang Luo) after the bounce | [`disclosure/sent/2026-12-23-vendor-notice-hsluoyz.eml`](disclosure/sent/2026-12-23-vendor-notice-hsluoyz.eml) |
 
 See [`disclosure/contact-log.md`](disclosure/contact-log.md) for vendor response tracking.
 

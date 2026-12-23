@@ -7,6 +7,7 @@
 | 2026-12-22 | VulnCheck submission form | VulnCheck | OA-RAG-01 | **SUBMITTED** — ID `631ac2a8-5d87-437a-ae59-29c3a4e9b835` |
 | 2026-12-22 | VulnCheck submission form | VulnCheck | OA-AUTH-01 | **SUBMITTED** — ID `c9b2753d-8128-404b-aa46-6e05f822c238` |
 | 2026-12-23 | GitHub issue | the-open-agent/openagent#2517 | Email admin@openagentai.org not accessible | **OPEN** — no comments |
+| 2026-12-23 09:46 | Email (Proton Mail, Fwd) | hsluoyz@gmail.com (Yang Luo, top maintainer) | Fwd: Security report OA-RAG-01 / OA-AUTH-01 — notes admin@openagentai.org bounced | **SENT** — message copy: [`disclosure/sent/2026-12-23-vendor-notice-hsluoyz.eml`](sent/2026-12-23-vendor-notice-hsluoyz.eml) |
 
 ## Vendor response tracking
 
