@@ -194,7 +194,7 @@
     "sent_date_utc": "2026-12-22T19:01:30Z",
     "sent_message_copy": "disclosure/sent/2026-12-22-vendor-notice-openagentai.eml",
     "public_report": "https://github.com/Teycir/openagent-cve",
-    "acknowledgement": "bounced — admin@openagentai.org inaccessible; issue https://github.com/the-open-agent/openagent/issues/2517",
+    "acknowledgement": "bounced — admin@openagentai.org inaccessible; forwarded to maintainer hsluoyz@gmail.com 2026-12-23 09:46 UTC; issue https://github.com/the-open-agent/openagent/issues/2517",
     "cve": null
   },
   "claimed_findings": [
