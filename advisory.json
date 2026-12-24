@@ -190,11 +190,19 @@
   ],
   "disclosure": {
     "vendor_contact": "admin@openagentai.org (per SECURITY.md)",
-    "status": "reported 2026-12-22 19:01 UTC; vendor mailbox bounced 2026-12-23; follow-up issue the-open-agent/openagent#2517 open",
+    "status": "reported 2026-12-22 19:01 UTC; vendor mailbox bounced 2026-12-23, forwarded to maintainer hsluoyz@gmail.com; follow-up issue the-open-agent/openagent#2517 open; VulnCheck submissions 631ac2a8 (OA-RAG-01) and c9b2753d (OA-AUTH-01) validated as CVE-eligible 2026-12-24, public references the-open-agent/openagent#2519 and #2520 opened, pending CVE assignment",
     "sent_date_utc": "2026-12-22T19:01:30Z",
     "sent_message_copy": "disclosure/sent/2026-12-22-vendor-notice-openagentai.eml",
     "public_report": "https://github.com/Teycir/openagent-cve",
     "acknowledgement": "bounced — admin@openagentai.org inaccessible; forwarded to maintainer hsluoyz@gmail.com 2026-12-23 09:46 UTC; issue https://github.com/the-open-agent/openagent/issues/2517",
+    "vulncheck": {
+      "OA-RAG-01": "631ac2a8-5d87-437a-ae59-29c3a4e9b835",
+      "OA-AUTH-01": "c9b2753d-8128-404b-aa46-6e05f822c238"
+    },
+    "public_references": [
+      "https://github.com/the-open-agent/openagent/issues/2519",
+      "https://github.com/the-open-agent/openagent/issues/2520"
+    ],
     "cve": null
   },
   "claimed_findings": [

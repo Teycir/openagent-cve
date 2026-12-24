@@ -21,7 +21,7 @@
 | Public report | https://github.com/Teycir/openagent-cve |
 | Vendor acknowledgement | **BOUNCED** — `admin@openagentai.org` mailbox inaccessible (observed 2026-12-23); follow-up issue opened: https://github.com/the-open-agent/openagent/issues/2517 |
 | Vendor fix / response | — |
-| CVE / GHSA requested | No |
+| CVE / GHSA requested | Yes — VulnCheck (OA-RAG-01 `631ac2a8-5d87-437a-ae59-29c3a4e9b835`, OA-AUTH-01 `c9b2753d-8128-404b-aa46-6e05f822c238`), validated 2026-12-24, pending assignment |
 | Public disclosure date | 2026-12-22 (research pack published before vendor notice) |
 
 ## Notes
